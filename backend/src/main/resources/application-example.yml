@@ -1,0 +1,43 @@
+# Example configuration without real credentials.
+# Supply all sensitive values through environment variables.
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: VoiceView AI
+  datasource:
+    url: jdbc:mysql://localhost:3306/voiceview_ai?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 26MB
+
+app:
+  environment: development
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
+  storage:
+    resume-upload-dir: ./uploads/resumes
+    max-resume-size-bytes: 5242880
+    max-audio-size-bytes: 26214400
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: 86400000
+  gemini:
+    api-key: ${GEMINI_API_KEY}
+    model: gemini-3.5-flash-lite
+    base-url: https://generativelanguage.googleapis.com/v1beta
+  whisper:
+    api-key: ${OPENAI_API_KEY}
+    model: whisper-1
+    base-url: https://api.openai.com/v1
